@@ -3,7 +3,7 @@ import ProductCard from './ProductCard';
 import LoadingSkeleton from './LoadingSkeleton';
 import { products, categories } from '../data/products';
 
-export default function ProductGrid({ onAddToCart, onQuickView }) {
+export default function ProductGrid({ onQuickView }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -28,7 +28,7 @@ export default function ProductGrid({ onAddToCart, onQuickView }) {
   }, [activeCategory, searchQuery]);
 
   return (
-    <section className="py-24 px-4 md:px-8 max-w-7xl mx-auto">
+    <section id="shop" className="py-24 px-4 md:px-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
         <h2 className="text-3xl font-bold tracking-tight">The Collection</h2>
         
@@ -68,7 +68,6 @@ export default function ProductGrid({ onAddToCart, onQuickView }) {
             <ProductCard 
               key={product.id} 
               product={product} 
-              onAddToCart={onAddToCart}
               onQuickView={onQuickView}
             />
           ))

@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
-import { ShoppingBag, Menu, X, Search, User } from 'lucide-react';
+import { ShoppingBag, Menu, X, Search, User, Heart } from 'lucide-react';
+import { useStore } from '../context/StoreContext';
+import { motion, AnimatePresence } from 'framer-motion';
 
-export default function Navbar({ cartCount }) {
+export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { cartCount, setIsCartOpen, wishlistItems, setIsLoginOpen } = useStore();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,8 +17,11 @@ export default function Navbar({ cartCount }) {
   }, []);
 
   return (
-    <header 
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+    <motion.header 
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+      className={`fixed top-0 w-full z-40 transition-all duration-300 ${
         isScrolled ? 'glass py-3' : 'bg-transparent py-5'
       }`}
     >
@@ -28,10 +34,10 @@ export default function Navbar({ cartCount }) {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
-            <a href="#" className="text-sm font-medium hover:text-gray-600 transition-colors">Shop</a>
-            <a href="#" className="text-sm font-medium hover:text-gray-600 transition-colors">Collections</a>
-            <a href="#" className="text-sm font-medium hover:text-gray-600 transition-colors">About</a>
-            <a href="#" className="text-sm font-medium hover:text-gray-600 transition-colors">Journal</a>
+            <a href="#shop" className="text-sm font-medium hover:text-gray-600 transition-colors">Shop</a>
+            <a href="#categories" className="text-sm font-medium hover:text-gray-600 transition-colors">Categories</a>
+            <a href="#trending" className="text-sm font-medium hover:text-gray-600 transition-colors">Trending</a>
+            <a href="#about" className="text-sm font-medium hover:text-gray-600 transition-colors">About</a>
           </nav>
 
           {/* Icons */}
@@ -39,10 +45,24 @@ export default function Navbar({ cartCount }) {
             <button className="hidden md:block hover:text-gray-600 transition-colors">
               <Search className="w-5 h-5" />
             </button>
-            <button className="hidden md:block hover:text-gray-600 transition-colors">
+            <button 
+              className="hidden md:block hover:text-gray-600 transition-colors"
+              onClick={() => setIsLoginOpen(true)}
+            >
               <User className="w-5 h-5" />
             </button>
-            <button className="relative hover:text-gray-600 transition-colors">
+            <button className="relative hidden md:block hover:text-gray-600 transition-colors">
+              <Heart className="w-5 h-5" />
+              {wishlistItems.length > 0 && (
+                <span className="absolute -top-1 -right-2 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                  {wishlistItems.length}
+                </span>
+              )}
+            </button>
+            <button 
+              className="relative hover:text-gray-600 transition-colors"
+              onClick={() => setIsCartOpen(true)}
+            >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
                 <span className="absolute -top-1 -right-2 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
@@ -61,17 +81,27 @@ export default function Navbar({ cartCount }) {
       </div>
 
       {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full glass-dark text-white shadow-lg py-4 px-4 flex flex-col space-y-4">
-          <a href="#" className="text-lg font-medium">Shop</a>
-          <a href="#" className="text-lg font-medium">Collections</a>
-          <a href="#" className="text-lg font-medium">About</a>
-          <a href="#" className="text-lg font-medium">Journal</a>
-          <div className="h-px bg-white/20 w-full my-2"></div>
-          <a href="#" className="text-lg font-medium flex items-center gap-2"><User className="w-5 h-5"/> Account</a>
-          <a href="#" className="text-lg font-medium flex items-center gap-2"><Search className="w-5 h-5"/> Search</a>
-        </div>
-      )}
-    </header>
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="md:hidden absolute top-full left-0 w-full glass-dark text-white shadow-lg py-4 px-4 flex flex-col space-y-4"
+          >
+            <a href="#shop" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium">Shop</a>
+            <a href="#categories" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium">Categories</a>
+            <a href="#trending" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium">Trending</a>
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="text-lg font-medium">About</a>
+            <div className="h-px bg-white/20 w-full my-2"></div>
+            <button onClick={() => setIsLoginOpen(true)} className="text-lg font-medium flex items-center gap-2"><User className="w-5 h-5"/> Account</button>
+            <a href="#" className="text-lg font-medium flex items-center gap-2">
+              <Heart className="w-5 h-5"/> Wishlist {wishlistItems.length > 0 && `(${wishlistItems.length})`}
+            </a>
+            <a href="#" className="text-lg font-medium flex items-center gap-2"><Search className="w-5 h-5"/> Search</a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

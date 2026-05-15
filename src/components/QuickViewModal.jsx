@@ -1,14 +1,18 @@
 import { X, ShoppingCart } from 'lucide-react';
 import { useEffect } from 'react';
+import { useStore } from '../context/StoreContext';
 
-export default function QuickViewModal({ product, onClose, onAddToCart }) {
+export default function QuickViewModal({ product, onClose }) {
+  const { addToCart } = useStore();
   useEffect(() => {
-    // Prevent scrolling when modal is open
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = 'auto';
-    };
-  }, []);
+    if (product) {
+      // Prevent scrolling when modal is open
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = 'auto';
+      };
+    }
+  }, [product]);
 
   if (!product) return null;
 
@@ -52,7 +56,7 @@ export default function QuickViewModal({ product, onClose, onAddToCart }) {
 
           <button 
             onClick={() => {
-              onAddToCart(product);
+              addToCart(product);
               onClose();
             }}
             className="w-full bg-black text-white py-4 font-semibold text-sm uppercase tracking-wider hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 rounded-sm"

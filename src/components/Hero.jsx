@@ -25,12 +25,12 @@ export default function Hero() {
           Discover the intersection of minimalist design and uncompromising quality. Crafted for the modern individual.
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-4 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-          <button className="w-full sm:w-auto px-8 py-4 bg-white text-black font-semibold text-sm uppercase tracking-wider hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 rounded-sm">
+          <a href="#shop" className="w-full sm:w-auto px-8 py-4 bg-white text-black font-semibold text-sm uppercase tracking-wider hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 rounded-sm">
             Shop Now <ArrowRight className="w-4 h-4" />
-          </button>
-          <button className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white text-white font-semibold text-sm uppercase tracking-wider hover:bg-white/10 transition-colors rounded-sm">
+          </a>
+          <a href="#trending" className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white text-white font-semibold text-sm uppercase tracking-wider hover:bg-white/10 transition-colors rounded-sm flex items-center justify-center">
             Explore Lookbook
-          </button>
+          </a>
         </div>
       </div>
     </section>

@@ -1,7 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import { products } from '../data/products';
 
-export default function FeaturedProducts({ onAddToCart, onQuickView }) {
+import { useStore } from '../context/StoreContext';
+
+export default function FeaturedProducts({ onQuickView }) {
+  const { addToCart } = useStore();
   const featured = products.filter(p => p.isFeatured).slice(0, 2);
 
   return (
@@ -37,7 +40,7 @@ export default function FeaturedProducts({ onAddToCart, onQuickView }) {
                 <button 
                   onClick={(e) => {
                     e.stopPropagation();
-                    onAddToCart(product);
+                    addToCart(product);
                   }}
                   className="bg-white text-black p-3 rounded-full hover:bg-gray-100 transition-colors"
                 >
